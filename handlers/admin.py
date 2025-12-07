@@ -13,6 +13,20 @@ import config
 router = Router()
 
 
+@router.message(Command("admin"))
+async def cmd_admin(message: Message):
+    """Админ-панель"""
+    if message.from_user.id != config.ADMIN_ID:
+        await message.answer("⛔️ Эта команда доступна только администратору.")
+        return
+
+    await message.answer(
+        "🔐 <b>Админ-панель</b>\n\n"
+        "Управление пользователями с доступом к боту:",
+        reply_markup=get_admin_menu()
+    )
+
+
 class AdminStates(StatesGroup):
     """Состояния для админских действий"""
     waiting_for_user_id_add = State()

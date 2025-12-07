@@ -34,11 +34,10 @@ class AccessMiddleware(BaseMiddleware):
         if not has_access:
             if isinstance(event, Message):
                 await event.answer(
-                    "❌ У вас нет доступа к этому боту.\n\n"
-                    "Для получения доступа обратитесь к администратору."
+                    "⛔️ У вас нет доступа. Обратитесь к администратору."
                 )
             elif isinstance(event, CallbackQuery):
-                await event.answer("❌ Доступ запрещен", show_alert=True)
+                await event.answer("⛔️ У вас нет доступа", show_alert=True)
             return
 
         # Пользователь имеет доступ, продолжаем

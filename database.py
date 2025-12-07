@@ -50,6 +50,10 @@ class Database:
 
     async def is_user_allowed(self, user_id: int) -> bool:
         """Проверка доступа пользователя"""
+        # Админ всегда имеет доступ, даже если его нет в базе
+        if user_id == config.ADMIN_ID:
+            return True
+        
         async with aiosqlite.connect(self.db_path) as db:
             cursor = await db.execute(
                 "SELECT user_id FROM users WHERE user_id = ?",

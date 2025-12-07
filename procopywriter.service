@@ -1,0 +1,52 @@
+# ProCopywriter AI Bot - systemd Service File
+# Файл для автозапуска бота на Linux сервере
+
+# ============================================
+# ИНСТРУКЦИЯ ПО УСТАНОВКЕ:
+# ============================================
+# 1. Отредактируйте этот файл:
+#    - Замените USER на ваше имя пользователя Linux (например: ubuntu, root, user)
+#    - Замените /path/to/Kopirayter_bot на полный путь к проекту
+#      Например: /home/ubuntu/Kopirayter_bot
+#
+# 2. Скопируйте файл в systemd:
+#    sudo cp procopywriter.service /etc/systemd/system/
+#
+# 3. Перезагрузите systemd:
+#    sudo systemctl daemon-reload
+#
+# 4. Включите автозапуск:
+#    sudo systemctl enable procopywriter
+#
+# 5. Запустите бота:
+#    sudo systemctl start procopywriter
+#
+# 6. Проверьте статус:
+#    sudo systemctl status procopywriter
+#
+# 7. Просмотр логов:
+#    sudo journalctl -u procopywriter -f
+#
+# ============================================
+
+[Unit]
+Description=ProCopywriter AI Telegram Bot
+After=network.target
+
+[Service]
+Type=simple
+User=USER
+WorkingDirectory=/path/to/Kopirayter_bot
+Environment="PATH=/path/to/Kopirayter_bot/venv/bin"
+ExecStart=/path/to/Kopirayter_bot/venv/bin/python3 /path/to/Kopirayter_bot/bot.py
+
+# Автоматический перезапуск при падении
+Restart=always
+RestartSec=10
+
+# Лимиты
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
